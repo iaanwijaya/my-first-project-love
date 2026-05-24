@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Website For Special Someone 💖</title>
+    <!-- Google Fonts: Poppins (Elegant & Modern) & Great Vibes (Romantic Script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Romantic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. RESET & GENERAL STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-pink: #ff8fa3;
+            --soft-pink: #ffb3c1;
+            --blush-pink: #ffe5ec;
+            --rose-deep: #fb6f92;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #4a3e41;
+            --text-muted: #8c7a7e;
+            --glow-shadow: 0 0 25px rgba(255, 143, 163, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffe5ec 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Background Glow Movement */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--blush-pink);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--rose-deep);
+        }
+
+        /* Decorative Particles Container */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            will-change: transform;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           2. REUSABLE COMPONENTS & UTILITIES
+           ========================================================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(220, 110, 130, 0.15);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Elegant Heading */
+        .romantic-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--rose-deep);
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "✨";
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 8px;
+        }
+
+        /* Lazy-load reveal effect on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Placeholder Style (Bila user belum memasukkan file di folder assets/) */
+        .img-placeholder {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose-deep);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 20px;
+            border: 2px dashed rgba(255, 143, 163, 0.5);
+            border-radius: 16px;
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        #hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,194,209,0.2) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInScale 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .hero-quote {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--rose-deep);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Animated Scroll Hint */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--rose-deep);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .scroll-down:hover {
+            opacity: 1;
+        }
+
+        .scroll-down i {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* ==========================================================================
+           4. PROFILE SECTION
+           ========================================================================== */
+        #profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 600px;
+            padding: 50px 30px;
+        }
+
+        /* Ring & Profile Picture container */
+        .profile-ring-container {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Animated glowing ring */
+        .profile-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--rose-deep);
+            border-bottom-color: var(--primary-pink);
+            animation: spinRing 4s linear infinite;
+            box-shadow: var(--glow-shadow);
+        }
+
+        .profile-ring::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 143, 163, 0.3);
+            animation: pulseRing 2s ease-in-out infinite;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-quote {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .heart-badge {
+            display: inline-block;
+            background: var(--primary-pink);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            box-shadow: var(--glow-shadow);
+        }
+
+        /* ==========================================================================
+           5. GALLERY SECTION
+           ========================================================================== */
+        #gallery {
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(251, 111, 146, 0.8), rgba(255, 255, 255, 0.1));
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-caption {
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+            transform: translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-align: center;
+        }
+
+        /* Hover animations */
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           6. LOVE LETTER SECTION
+           ========================================================================== */
+        #love-letter {
+            position: relative;
+        }
+
+        .letter-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .letter-icon {
+            font-size: 2.5rem;
+            color: var(--rose-deep);
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            line-height: 2;
+            margin-bottom: 25px;
+            font-weight: 300;
+            text-align: justify;
+        }
+
+        .letter-text p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .letter-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .letter-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--rose-deep);
+            margin-top: 35px;
+            text-align: right;
+        }
+
+        /* Decorative Background Elements on card */
+        .letter-card::before {
+            content: '🌹';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .letter-card::after {
+            content: '🌹';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        /* ==========================================================================
+           7. PROPOSAL SECTION & BUTTONS
+           ========================================================================== */
+        #proposal-section {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .proposal-card {
+            max-width: 700px;
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .proposal-icon {
+            font-size: 3.5rem;
+            color: var(--rose-deep);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .proposal-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .proposal-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-weight: 300;
+        }
+
+        /* Interactive Buttons Container */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            min-height: 120px; /* To prevent structural shifting during resizing */
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .romantic-btn {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            user-select: none;
+        }
+
+        #btn-yes {
+            background: linear-gradient(135deg, var(--rose-deep) 0%, var(--primary-pink) 100%);
+            color: white;
+            z-index: 5;
+            box-shadow: var(--glow-shadow);
+        }
+
+        #btn-yes:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 12px 28px rgba(251, 111, 146, 0.6);
+        }
+
+        #btn-no {
+            background-color: white;
+            color: var(--text-muted);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Shake animation for 'No' button */
+        .shake-animation {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* ==========================================================================
+           8. FORM SECTION
+           ========================================================================== */
+        #form-container {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        #form-container.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .romantic-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            padding-left: 6px;
+        }
+
+        .form-control {
+            padding: 14px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            border-radius: 14px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            background: white;
+            box-shadow: 0 0 12px rgba(255, 143, 163, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--rose-deep) 0%, var(--primary-pink) 100%);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: var(--glow-shadow);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 111, 146, 0.5);
+        }
+
+        /* ==========================================================================
+           9. RESULT SECTION (SUBMITTED STATE)
+           ========================================================================== */
+        #result-container {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        #result-container.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .result-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--rose-deep);
+            margin-bottom: 10px;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(251, 111, 146, 0.1); }
+            50% { text-shadow: 0 0 25px rgba(251, 111, 146, 0.5); }
+        }
+
+        .result-details-card {
+            background: rgba(255,255,255,0.65);
+            border: 1px dashed var(--soft-pink);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 143, 163, 0.15);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* ==========================================================================
+           10. FOOTER
+           ========================================================================== */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,143,163,0.1);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        footer i {
+            color: var(--rose-deep);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* ==========================================================================
+           11. RESPONSIVENESS
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .romantic-heading {
+                font-size: 2.8rem;
+            }
+            .hero-quote {
+                font-size: 3rem;
+            }
+            .hero-sub {
+                font-size: 1rem;
+            }
+            .section-padding {
+                padding: 60px 0;
+            }
+            .letter-card {
+                padding: 40px 20px;
+            }
+            .letter-text {
+                font-size: 1rem;
+            }
+            .proposal-card {
+                padding: 40px 20px;
+            }
+            .btn-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .romantic-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient particles background effects -->
+    <div id="particles-container"></div>
+
+    <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-quote">“There is something I've been meaning to say to you, for a long time.”</h1>
+            <p class="hero-sub">And somehow… you became my favorite part of every day.</p>
+            <a href="#profile" class="scroll-down">
+                Scroll Down To Begin
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       PROFILE SECTION
+       ========================================================================== -->
+    <section id="profile" class="section-padding container">
+        <div class="profile-wrapper glass-card reveal">
+            <div class="heart-badge">My Favorite Girl 💕</div>
+            <div class="profile-ring-container">
+                <div class="profile-ring"></div>
+                <!-- Dynamic profile picture fallback -->
+                <img src="assets/profile.jpeg" alt="Fitri Salsabila" class="profile-pic" onerror="this.outerHTML='<div class=\'profile-pic img-placeholder\' style=\'border-radius:50%;width:200px;height:200px;\'><i class=\'fa-regular fa-user\' style=\'font-size:2rem;margin-bottom:8px;\'></i><span>Fitri Salsabila</span></div>'">
+            </div>
+            <h2 class="profile-name">Fitri Salsabila</h2>
+            <p class="profile-quote">"Your smile is the gentlest thing I've ever known, and your presence is my safest haven. A beautiful soul that captured my heart effortlessly."</p>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       GALLERY SECTION
+       ========================================================================== -->
+    <section id="gallery" class="section-padding container">
+        <h3 class="romantic-heading">About You</h3>
+        <h2 class="section-title">A Symphony of Memories</h2>
+        
+        <div class="gallery-grid">
+            <!-- Gallery Item 1 -->
+            <div class="gallery-item glass-card reveal">
+                <img src="assets/img1.jpeg" alt="Memory One" class="gallery-img" onerror="this.outerHTML='<div class=\'gallery-img img-placeholder\'><i class=\'fa-regular fa-image\' style=\'font-size:2rem;margin-bottom:8px;\'></i><span>Memory One<br><small>(assets/img1.jpeg)</small></span></div>'">
+                <div class="gallery-overlay">
+                    <p class="gallery-caption">Where every glance of you was poetry.</p>
+                </div>
+            </div>
+
+            <!-- Gallery Item 2 -->
+            <div class="gallery-item glass-card reveal">
+                <img src="assets/img2.jpeg" alt="Memory Two" class="gallery-img" onerror="this.outerHTML='<div class=\'gallery-img img-placeholder\'><i class=\'fa-regular fa-image\' style=\'font-size:2rem;margin-bottom:8px;\'></i><span>Memory Two<br><small>(assets/img2.jpeg)</small></span></div>'">
+                <div class="gallery-overlay">
+                    <p class="gallery-caption">The sweetest laughter shared together.</p>
+                </div>
+            </div>
+
+            <!-- Gallery Item 3 -->
+            <div class="gallery-item glass-card reveal">
+                <img src="assets/img3.jpeg" alt="Memory Three" class="gallery-img" onerror="this.outerHTML='<div class=\'gallery-img img-placeholder\'><i class=\'fa-regular fa-image\' style=\'font-size:2rem;margin-bottom:8px;\'></i><span>Memory Three<br><small>(assets/img3.jpeg)</small></span></div>'">
+                <div class="gallery-overlay">
+                    <p class="gallery-caption">Finding comfort in your gentle warmth.</p>
+                </div>
+            </div>
+
+            <!-- Gallery Item 4 -->
+            <div class="gallery-item glass-card reveal">
+                <img src="assets/img4.jpeg" alt="Memory Four" class="gallery-img" onerror="this.outerHTML='<div class=\'gallery-img img-placeholder\'><i class=\'fa-regular fa-image\' style=\'font-size:2rem;margin-bottom:8px;\'></i><span>Memory Four<br><small>(assets/img4.jpeg)</small></span></div>'">
+                <div class="gallery-overlay">
+                    <p class="gallery-caption">To many more chapters of our story.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       LOVE LETTER SECTION
+       ========================================================================== -->
+    <section id="love-letter" class="section-padding container">
+        <h3 class="romantic-heading">A Piece of My Heart</h3>
+        <h2 class="section-title">Written Just For You</h2>
+        
+        <div class="letter-card glass-card reveal">
+            <div class="letter-icon">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="letter-text">
+                <p>Dearest Salsa,</p>
+                <p>From the very beginning, there was always something about you that quietly caught my attention. The way you carry yourself with intelligence, calmness, and sincerity makes you stand out so effortlessly. I genuinely admire how hardworking you are, the kind of person who keeps trying even when things get exhausting. But at the same time, you still know how to make people around you feel comfortable and happy with your fun and warm energy. You have this balance between being soft and strong that I find incredibly beautiful.</p>
+                <p>The more I get to know you, the more I realize how much I adore the little things about you. Your mindset, the way you see life, the way you care about things deeply, somehow it all feels so familiar to me. Sometimes it feels like I’m looking at a reflection of myself in a different form. We share so many similarities in the way we think, dream, and understand certain things, and honestly, that connection is something I cherish more than I can explain. Being around you feels easy, comforting, and real in a way that I’ve never truly experienced before.</p>
+                <p>And if one day we get the chance to walk through life together, I hope this relationship becomes a place where we can continue growing side by side through every chapter ahead of us. I want us to support each other’s dreams, encourage one another when life feels heavy, and achieve all the dreams and goals we’ve talked about together. I hope we can always understand each other, celebrate every small win together, and become each other’s safe place no matter what life brings. More than anything, I hope what we build is filled with trust, comfort, patience, laughter, and a kind of love that always feels like home.</p>
+                <div class="letter-signature">With all my love,</div>
+                <div class="letter-signature">Ian</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       PROPOSAL SECTION
+       ========================================================================== */ -->
+    <section id="proposal-section" class="section-padding container">
+        <!-- Main Interactive Proposal Card -->
+        <div class="proposal-card glass-card reveal" id="proposal-card-main">
+            <div class="proposal-icon">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <h2 class="proposal-title" id="prop-title">Will you be my girlfriend?</h2>
+            <p class="proposal-subtitle" id="prop-sub">I think my heart already chose you.</p>
+
+            <!-- Buttons Wrapper -->
+            <div class="btn-container" id="proposal-buttons">
+                <button id="btn-yes" class="romantic-btn">
+                    YES 💖
+                </button>
+                <button id="btn-no" class="romantic-btn">
+                    NO 😔
+                </button>
+            </div>
+
+            <!-- ==========================================================================
+               ROMANTIC CONFIRMATION FORM
+               ========================================================================== -->
+            <div id="form-container">
+                <div class="romantic-heading" style="font-size: 2.5rem; margin-bottom: 10px;">Let's Mark This Moment</div>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Please fill in our little sweet covenant details:</p>
+                
+                <form id="romantic-covenant-form" class="romantic-form">
+                    <div class="form-group">
+                        <label for="man-name"><i class="fa-solid fa-user-tie" style="color: var(--primary-pink); margin-right: 6px;"></i> The Groom / Gentleman</label>
+                        <input type="text" id="man-name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="woman-name"><i class="fa-solid fa-user-astronaut" style="color: var(--primary-pink); margin-right: 6px;"></i> The Bride / Beautiful Lady</label>
+                        <input type="text" id="woman-name" class="form-control" value="Fitri Salsabila" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-val"><i class="fa-solid fa-calendar-day" style="color: var(--primary-pink); margin-right: 6px;"></i> Date</label>
+                        <input type="date" id="date-val" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time-val"><i class="fa-solid fa-clock" style="color: var(--primary-pink); margin-right: 6px;"></i> Time</label>
+                        <input type="time" id="time-val" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="place-val"><i class="fa-solid fa-location-dot" style="color: var(--primary-pink); margin-right: 6px;"></i> Special Place</label>
+                        <input type="text" id="place-val" class="form-control" placeholder="Where our story levels up (e.g., In our hearts)" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        💖 Make It Official
+                    </button>
+                </form>
+            </div>
+
+            <!-- ==========================================================================
+               SUBMIT RESULT CARD
+               ========================================================================== -->
+            <div id="result-container">
+                <div class="proposal-icon" style="color: var(--rose-deep); margin-bottom: 10px;">
+                    <i class="fa-solid fa-envelope-open-text" style="animation: heartbeat 1.5s infinite;"></i>
+                </div>
+                <h1 class="result-title">Officially Dating 💖</h1>
+                <p style="color: var(--text-dark); font-weight: 500; font-size: 1.1rem; margin-top: 10px;">Our beautiful journey officially begins now.</p>
+                
+                <div class="result-details-card">
+                    <div class="detail-row">
+                        <span class="detail-label">Man</span>
+                        <span class="detail-value" id="res-man">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Woman</span>
+                        <span class="detail-value" id="res-woman">Fitri Salsabila</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Date</span>
+                        <span class="detail-value" id="res-date">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Time</span>
+                        <span class="detail-value" id="res-time">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Place</span>
+                        <span class="detail-value" id="res-place">-</span>
+                    </div>
+                </div>
+
+                <p style="font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--rose-deep); margin-top: 20px;">"Our story officially begins here."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+    <footer>
+        <div class="container">
+            <p>Made with absolute love and sincerity <i class="fa-solid fa-heart"></i> for Fitri Salsabila</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">© 2026. A Cinematic Proposal Story.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       JAVASCRIPT LOGIC
+       ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* ==========================================================================
+               1. PARTICLES & FLOATING PETALS GENERATOR
+               ========================================================================== */
+            const particlesContainer = document.getElementById('particles-container');
+            const particleIcons = [
+                '<i class="fa-solid fa-heart" style="color: #ff8fa3;"></i>',
+                '<i class="fa-solid fa-heart" style="color: #fb6f92;"></i>',
+                '<i class="fa-regular fa-heart" style="color: #ffe5ec;"></i>',
+                '🌸', 
+                '✨'
+            ];
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random icon selection
+                const randomIcon = particleIcons[Math.floor(Math.random() * particleIcons.length)];
+                particle.innerHTML = randomIcon;
+                
+                // Random sizing
+                const size = Math.random() * 20 + 10; // 10px to 30px
+                particle.style.fontSize = `${size}px`;
+                
+                // Random horizontal positioning and speed
+                const randomLeft = Math.random() * 100;
+                const duration = Math.random() * 8 + 6; // 6s to 14s
+                
+                particle.style.left = `${randomLeft}vw`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Slight wind movement offset
+                const delay = Math.random() * -10;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Remove particle from DOM after animation completes to free memory
+                setTimeout(() => {
+                    particle.remove();
+                }, (duration * 1000));
+            }
+
+            // Continuously populate natural particles
+            for(let i = 0; i < 30; i++) {
+                setTimeout(createParticle, i * 300);
+            }
+            setInterval(createParticle, 600);
+
+            // Special burst function for success event (Confetti effect)
+            function burstParticles(amount) {
+                for(let i = 0; i < amount; i++) {
+                    setTimeout(() => {
+                        const burstDiv = document.createElement('div');
+                        burstDiv.className = 'particle';
+                        burstDiv.innerHTML = particleIcons[Math.floor(Math.random() * particleIcons.length)];
+                        
+                        // Start point inside proposal card
+                        burstDiv.style.left = `${Math.random() * 80 + 10}vw`;
+                        burstDiv.style.top = `${window.scrollY + window.innerHeight * 0.4 + (Math.random() * 100 - 50)}px`;
+                        
+                        // Force rapid burst movement
+                        const size = Math.random() * 25 + 15;
+                        burstDiv.style.fontSize = `${size}px`;
+                        burstDiv.style.transition = 'all 1.5s cubic-bezier(0.1, 0.8, 0.3, 1)';
+                        particlesContainer.appendChild(burstDiv);
+                        
+                        // Trigger rapid animation programmatically
+                        requestAnimationFrame(() => {
+                            burstDiv.style.transform = `translate(${(Math.random() - 0.5) * 400}px, ${(Math.random() - 0.8) * 300}px) scale(0)`;
+                            burstDiv.style.opacity = '0';
+                        });
+
+                        setTimeout(() => burstDiv.remove(), 1600);
+                    }, i * 20);
+                }
+            }
+
+
+            /* ==========================================================================
+               2. SCROLL INTERSECTION OBSERVER (Fade reveal)
+               ========================================================================== */
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const observerOptions = {
+                root: null, // viewport
+                threshold: 0.15, // trigger when 15% element is visible
+                rootMargin: '0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Unobserve if you only want the transition to trigger once
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+
+            /* ==========================================================================
+               3. NO BUTTONS DYNAMIC BEHAVIOR
+               ========================================================================== */
+            const btnNo = document.getElementById('btn-no');
+            const btnYes = document.getElementById('btn-yes');
+            
+            const noButtonTexts = [
+                "Are you sure? 🥺",
+                "Think again... 💕",
+                "Please reconsider 🌸",
+                "My heart says yes...",
+                "Don’t break my heart 😭"
+            ];
+            
+            let noClickCounter = 0;
+            let currentYesScale = 1;
+
+            btnNo.addEventListener('click', (e) => {
+                noClickCounter++;
+                
+                // 1. Shake animation on No button
+                btnNo.classList.add('shake-animation');
+                setTimeout(() => {
+                    btnNo.classList.remove('shake-animation');
+                }, 500);
+
+                // 2. Change 'No' button text randomly
+                const randomIndex = Math.floor(Math.random() * noButtonTexts.length);
+                btnNo.innerHTML = `${noButtonTexts[randomIndex]}`;
+
+                // 3. Make 'Yes' button grow smoothly
+                if (currentYesScale < 2.5) {
+                    currentYesScale += 0.3;
+                    btnYes.style.transform = `scale(${currentYesScale})`;
+                    
+                    // Boost the premium glowing shadows as it gets bigger
+                    const baseShadowOpacity = 0.4 + (currentYesScale - 1) * 0.2;
+                    btnYes.style.boxShadow = `0 0 ${25 + (currentYesScale - 1) * 15}px rgba(251, 111, 146, ${baseShadowOpacity})`;
+                }
+            });
+
+
+            /* ==========================================================================
+               4. YES BUTTON BEHAVIOR & FORM REVEAL
+               ========================================================================== */
+            const proposalButtons = document.getElementById('proposal-buttons');
+            const proposalTitle = document.getElementById('prop-title');
+            const proposalSubtitle = document.getElementById('prop-sub');
+            const formContainer = document.getElementById('form-container');
+
+            btnYes.addEventListener('click', () => {
+                // Generate a delightful celebratory particle burst when clicking Yes
+                burstParticles(40);
+
+                // Hide original buttons and change labels with modern fade-out transitions
+                proposalButtons.style.transition = 'opacity 0.4s ease';
+                proposalButtons.style.opacity = '0';
+                
+                setTimeout(() => {
+                    proposalButtons.style.display = 'none';
+                    
+                    // Smoothly update texts
+                    proposalTitle.innerHTML = "A Beautiful Covenant 💍";
+                    proposalSubtitle.innerHTML = "I am so glad your heart chose me too.";
+                    
+                    // Display romantic form beautifully
+                    formContainer.style.display = 'block';
+                    // Trigger reflow to initiate smooth transition
+                    formContainer.offsetHeight; 
+                    formContainer.classList.add('active');
+                }, 400);
+            });
+
+
+            /* ==========================================================================
+               5. FORM SUBMISSION & RESULT SCREEN
+               ========================================================================== */
+            const romanticForm = document.getElementById('romantic-covenant-form');
+            const resultContainer = document.getElementById('result-container');
+            
+            // Output elements for results
+            const resMan = document.getElementById('res-man');
+            const resWoman = document.getElementById('res-woman');
+            const resDate = document.getElementById('res-date');
+            const resTime = document.getElementById('res-time');
+            const resPlace = document.getElementById('res-place');
+
+            romanticForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Get values
+                const manValue = document.getElementById('man-name').value;
+                const womanValue = document.getElementById('woman-name').value;
+                const dateValue = document.getElementById('date-val').value;
+                const timeValue = document.getElementById('time-val').value;
+                const placeValue = document.getElementById('place-val').value;
+
+                // Set content values in result box
+                resMan.textContent = manValue;
+                resWoman.textContent = womanValue;
+                resDate.textContent = formatDate(dateValue);
+                resTime.textContent = timeValue;
+                resPlace.textContent = placeValue;
+
+                // Smoothly fade out the form elements
+                formContainer.style.transition = 'all 0.5s ease';
+                formContainer.style.opacity = '0';
+                formContainer.style.transform = 'scale(0.95)';
+
+                // Change proposal title to "Officially Dating 💖"
+                proposalTitle.style.display = 'none';
+                proposalSubtitle.style.display = 'none';
+
+                setTimeout(() => {
+                    formContainer.style.display = 'none';
+                    
+                    // Display result container
+                    resultContainer.style.display = 'block';
+                    resultContainer.offsetHeight; // trigger reflow
+                    resultContainer.classList.add('active');
+                    
+                    // Fire massive confetti and heart bursts for final romantic victory
+                    burstParticles(100);
+                    
+                    // Additional recurring bursts to make the moment feel alive!
+                    let burstInterval = setInterval(() => {
+                        burstParticles(20);
+                    }, 1500);
+
+                    // End continuous burst after 10 seconds to keep performance light
+                    setTimeout(() => clearInterval(burstInterval), 10000);
+
+                }, 500);
+            });
+
+            // Date formatter utility
+            function formatDate(inputDate) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const dateObj = new Date(inputDate);
+                return dateObj.toLocaleDateString('en-US', options);
+            }
+        });
+    </script>
+</body>
+</html>
